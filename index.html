@@ -53,6 +53,8 @@
   .tag.r{background:#FFE5E5;color:#B00000}.tag.v{background:#E6F5EC;color:#0B6B3D}.tag.n{background:#FFF1DC;color:#8A4B00}
   .vacio{text-align:center;color:var(--t2);padding:14px 0;font-size:14px}
   .pres{width:100%;height:62vh;border:0;border-radius:12px;background:#000;display:block}
+  .vid{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000;display:block;margin-bottom:10px}
+  .lbl{font-size:12px;font-weight:800;color:var(--t2);text-transform:uppercase;letter-spacing:.04em;margin:4px 0 6px}
   .desc{color:var(--t2);font-size:14.5px;line-height:1.45;margin:0 0 12px}
   .q{padding:14px 0;border-top:1px solid #EEF1F6}
   .q:first-of-type{border-top:0}
@@ -128,10 +130,15 @@
     <div class="card">
       <h2 id="pTit" style="text-transform:none;font-size:19px;letter-spacing:0"></h2>
       <p class="desc" id="pDesc"></p>
+      <div id="pVidBox" class="oculto"><div class="lbl">🎬 Video</div>
+        <iframe class="vid" id="pVideo" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+        <a class="btn sec" id="pVidAbrir" target="_blank" rel="noopener" style="margin-bottom:14px">▶️ Abrir el video aparte</a></div>
+      <div id="pPresBox"><div class="lbl" id="pPresLbl">📑 Presentación</div>
       <iframe class="pres" id="pFrame" allowfullscreen></iframe>
       <div id="pSinVista" class="oculto" style="text-align:center;padding:20px 0"><p class="desc">Toca el botón para ver la presentación.</p></div>
       <div style="height:10px"></div>
       <a class="btn sec" id="pAbrir" target="_blank" rel="noopener">🔍 Abrir en pantalla completa</a>
+      </div>
     </div>
     <div class="card">
       <p class="desc" style="margin-bottom:10px">Cuando termines de revisar la presentación, responde la evaluación. Necesitas <b id="pMin"></b> para aprobar.</p>
@@ -184,7 +191,7 @@
     VISTAS.forEach(x => $(x).classList.toggle('oculto', x !== v));
     $('titulo').innerHTML = esc(TITULOS[v]) + '<small>COMSEGSA Lecturas</small>';
     $('atras').classList.toggle('oculto', v === 'vInicio' || v === 'vEntrar');
-    if (v !== 'vPres') $('pFrame').src = 'about:blank';
+    if (v !== 'vPres') { $('pFrame').src = 'about:blank'; $('pVideo').src = 'about:blank'; }
     window.scrollTo(0, 0);
   }
   $('atras').onclick = () => {
@@ -265,6 +272,13 @@
   function mostrarPres(){
     const f = FORM;
     $('pTit').textContent = f.t; $('pDesc').textContent = f.d || ''; $('pMin').textContent = f.min + '%';
+    const hayVid = !!(f.video || f.videoAbrir);
+    $('pVidBox').classList.toggle('oculto', !hayVid);
+    $('pVideo').classList.toggle('oculto', !f.video);
+    if (f.video && $('pVideo').src !== f.video) $('pVideo').src = f.video;
+    $('pVidAbrir').href = f.videoAbrir || '#'; $('pVidAbrir').classList.toggle('oculto', !f.videoAbrir);
+    $('pPresBox').classList.toggle('oculto', hayVid && !f.abrir);
+    $('pPresLbl').classList.toggle('oculto', !hayVid);
     if (f.pres) { $('pFrame').classList.remove('oculto'); $('pSinVista').classList.add('oculto'); $('pFrame').src = f.pres; }
     else { $('pFrame').classList.add('oculto'); $('pSinVista').classList.remove('oculto'); }
     $('pAbrir').href = f.abrir || '#'; $('pAbrir').classList.toggle('oculto', !f.abrir);
