@@ -33,7 +33,7 @@
   .estado:first-of-type{border-top:0}
   .estado .ic{font-size:26px;width:34px;text-align:center}
   .estado .tx{flex:1}.estado .tx b{display:block;font-size:15px}.estado .tx small{font-size:13px}
-  .ok{color:var(--verde);font-weight:700}.no{color:var(--rojo);font-weight:700}
+  .ok{color:var(--verde);font-weight:700}.no{color:var(--rojo);font-weight:700}.pend{color:var(--nar);font-weight:700}
   .mini{border:0;border-radius:9px;padding:9px 12px;font-weight:800;font-size:13px;font-family:inherit;background:var(--rojo);color:#fff;text-decoration:none;white-space:nowrap}
   .apps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
   .app{background:#fff;border-radius:14px;padding:16px 10px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.08);text-decoration:none;color:var(--texto);position:relative;border:2px solid transparent;cursor:pointer}
@@ -72,6 +72,40 @@
   #instalar{display:none;background:#fff;border:2px solid var(--azul2);border-radius:12px;padding:12px;margin-bottom:12px;align-items:center;gap:10px}
   #instalar img{width:40px;height:40px;border-radius:8px}#instalar div{flex:1;font-size:13.5px}
   #instalar button{background:var(--azul);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-weight:800;font-family:inherit}
+  .jfila{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:8px;margin-bottom:10px}
+  .jc{background:var(--gris);border-radius:12px;padding:10px 6px;text-align:center;border:2px solid transparent}
+  .jc small{display:block;font-size:11px;font-weight:800;color:var(--t2);letter-spacing:.05em}.jc b{font-size:21px}
+  .jc.ok{background:#E6F5EC;border-color:#BFE6CE}.jc.ok b{color:#0B6B3D}.jc.al{background:#FFF1DC;border-color:#F5D29A}.jc.al b{color:#8A4B00}
+  #jDur b{font-size:16px;line-height:1.6}
+  .jtr{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;font-size:13.5px;padding:6px 2px;border-top:1px solid #EEF1F6}
+  .jtr:last-child{margin-bottom:8px}.jtr small{color:var(--t2);min-width:74px;text-align:right}
+  #jAyuda{font-size:13.5px;color:var(--t2);margin:0 0 10px;text-align:center}
+  .javiso{font-size:13.5px;background:#EEF3FF;color:var(--azul2);border-radius:10px;padding:10px 12px;margin:10px 0 0}
+  .javiso.r{background:#FFE9E9;color:#B00000}.javiso.v{background:#E6F5EC;color:#0B6B3D;font-weight:800;text-align:center;font-size:15px}
+  .javiso button{border:0;background:var(--azul2);color:#fff;border-radius:7px;padding:5px 9px;font-weight:800;font-family:inherit;margin-left:4px}
+  .cam{position:relative;border-radius:16px;overflow:hidden;background:#0b1020;aspect-ratio:3/4;margin:10px 0}
+  .cam video,.cam img{width:100%;height:100%;object-fit:cover;display:block}
+  .cam video{transform:scaleX(-1)}
+  .guia{position:absolute;left:50%;top:44%;width:58%;height:56%;transform:translate(-50%,-50%);border:4px dashed rgba(255,255,255,.75);border-radius:50%;pointer-events:none;transition:border-color .2s}
+  .guia.ok{border-color:#2EE07A;border-style:solid}
+  .camEst{position:absolute;left:12px;right:12px;bottom:12px;color:#fff;font-size:14px;text-align:center;background:rgba(0,0,0,.55);border-radius:10px;padding:0}
+  .camEst:not(:empty){padding:12px}
+  .jest{display:flex;flex-direction:column;gap:4px;font-size:13.5px;margin-bottom:10px}
+  .lnk{display:block;width:100%;background:none;border:0;color:#B00000;font-weight:700;font-size:13.5px;padding:12px 0 0;text-decoration:underline;font-family:inherit}
+  input.it{font-size:17px;letter-spacing:0;text-align:left}
+  #feliz{position:fixed;inset:0;z-index:40;background:rgba(0,20,70,.72);display:flex;align-items:center;justify-content:center;padding:20px}
+  #feliz canvas{position:absolute;inset:0;pointer-events:none}
+  .fbox{position:relative;background:#fff;border-radius:20px;padding:26px 20px 20px;text-align:center;max-width:380px;box-shadow:0 10px 40px rgba(0,0,0,.35);border-top:6px solid var(--rojo)}
+  .fbox h2{color:var(--azul);font-size:26px;margin:12px 0 10px;line-height:1.15}.fbox p{font-size:15.5px;line-height:1.45;color:var(--texto);margin:0 0 10px}
+  #cardCumple{background:linear-gradient(135deg,#001F6E,#0B2F8F);color:#fff;text-align:center}
+  #cardCumple b{font-size:18px}
+  .estado.clic{cursor:pointer}.estado .fx{color:var(--t2);font-size:22px}
+  #hojaL{position:fixed;inset:0;z-index:35;background:rgba(0,20,70,.55);display:flex;align-items:flex-end;justify-content:center}
+  .hbox{background:#fff;width:100%;max-width:640px;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 16px 22px}
+  .hbox h3{margin:0 0 4px;color:var(--azul);font-size:19px}.hbox .sub{color:var(--t2);font-size:13px;margin-bottom:12px}
+  .reg{border:1px solid var(--borde);border-radius:12px;padding:11px 13px;margin-bottom:9px;font-size:14px;line-height:1.5}
+  .reg b.t{display:block;font-size:15px;color:var(--azul);margin-bottom:3px}.reg span{color:var(--t2)}
+  select.it{width:100%;font-size:17px;padding:12px;border:1.5px solid var(--borde);border-radius:10px;font-family:inherit;background:#fff}
   .cargando{opacity:.55;pointer-events:none}
   .oculto{display:none!important}
 </style>
@@ -102,10 +136,24 @@
     <div class="card">
       <div class="hola"><div class="av" id="ini">–</div><div><b id="nom">–</b><small id="ofi"></small><br><button class="cambiar" id="cambiar" type="button">¿No eres tú? Cambiar código</button></div></div>
     </div>
+    <div class="card oculto" id="cardCumple"><div style="font-size:34px">🎂🎉</div><b>¡Feliz cumpleaños, <span id="cumpleNom"></span>!</b><div style="font-size:13.5px;opacity:.9;margin-top:4px">COMSEGSA Lecturas te desea un excelente día</div></div>
+    <div class="card" id="cardJor">
+      <h2>⏱️ Mi jornada de hoy</h2>
+      <div class="jfila"><div class="jc" id="jIni"><small>INICIO</small><b>--:--</b></div><div class="jc" id="jFin"><small>FIN</small><b>--:--</b></div><div class="jc" id="jDur"><small>DURACIÓN</small><b>—</b></div></div>
+      <div id="jTramos"></div>
+      <p id="jAyuda"></p>
+      <button class="btn verde" id="jBtn" type="button">▶️ MARCAR INICIO DE JORNADA</button>
+      <div id="jCola"></div>
+    </div>
     <div class="card">
       <h2>Tu día de hoy</h2>
       <div class="estado"><div class="ic">🏍️</div><div class="tx"><b>Check List de moto y EPP</b><small id="stCk">…</small></div><a class="mini oculto" id="goCk" href="../checklist/">Llenar</a></div>
       <div class="estado"><div class="ic">🦺</div><div class="tx"><b>Análisis de Seguridad</b><small id="stAs">…</small></div><a class="mini oculto" id="goAs" href="../asst/">Llenar</a></div>
+      <div id="bMes">
+        <div class="lbl" style="margin:12px 0 2px">Este mes</div>
+        <div class="estado clic" id="rowAlc"><div class="ic">🧪</div><div class="tx"><b>Prueba de alcohol</b><small id="stAlc">…</small></div><div class="fx">›</div></div>
+        <div class="estado clic" id="rowCam"><div class="ic">🚶</div><div class="tx"><b>Caminata de seguridad</b><small id="stCam">…</small></div><div class="fx">›</div></div>
+      </div>
     </div>
     <div class="apps">
       <a class="app" href="../checklist/"><span class="e">🏍️</span><b>Check List</b><small>Moto y EPP</small></a>
@@ -118,6 +166,33 @@
       <div id="listaPend"></div>
     </div>
   </section>
+
+  <!-- Marcar jornada -->
+  <section id="vJor" class="oculto">
+    <div class="card">
+      <h2 id="jTit" style="text-transform:none;font-size:20px;letter-spacing:0">Inicio de jornada</h2>
+      <p class="desc" id="jSub" style="margin-bottom:8px"></p>
+      <div class="jest"><span id="jGps">📍 Buscando ubicación…</span><span id="jFace">🙂 Preparando verificación…</span></div>
+      <div class="cam"><video id="jVid" playsinline muted autoplay></video><img id="jFotoImg" class="oculto" alt=""><div class="guia" id="jGuia"></div><div class="camEst" id="jCamEst"></div></div>
+      <canvas id="jCan" class="oculto"></canvas>
+      <input type="file" id="jFile" accept="image/*" capture="user" class="oculto">
+      <div id="jRes"></div>
+      <div style="height:10px"></div>
+      <button class="btn" id="jFoto" type="button">📸 TOMAR FOTO</button>
+      <label class="lbl" style="display:block;margin-top:14px">No. de itinerario *</label>
+      <input id="jIt" class="it" inputmode="numeric" maxlength="12" placeholder="Ej. 610">
+      <label class="lbl" style="display:block;margin-top:12px">Oficina donde trabajas hoy *</label>
+      <select id="jOf" class="it"></select>
+      <small id="jOfAp" style="display:block;color:var(--nar);font-weight:700;margin-top:4px"></small>
+      <label class="lbl" style="display:block;margin-top:12px">Localidad *</label>
+      <input id="jLoc" class="it" maxlength="60" placeholder="Ej. San Juan Sacatepéquez" autocomplete="off">
+      <div style="height:12px"></div>
+      <button class="btn verde oculto" id="jEnviar" type="button">✅ CONFIRMAR</button>
+      <button class="btn sec oculto" id="jOtra" type="button" style="margin-top:8px">🔄 Tomar de nuevo</button>
+      <button class="lnk oculto" id="jForzar" type="button">Enviar de todos modos (se reportará a tu supervisor)</button>
+    </div>
+  </section>
+  <section id="vJorOk" class="oculto"><div class="card res" id="jOkBox"></div></section>
 
   <!-- Formaciones -->
   <section id="vForm" class="oculto">
@@ -162,6 +237,8 @@
   </section>
 </main>
 <div class="toast" id="toast"></div>
+<div id="feliz" class="oculto"></div>
+<div id="hojaL" class="oculto"><div class="hbox"><div id="hojaLC"></div><button class="btn sec" type="button" id="hojaLX" style="margin-top:12px">Cerrar</button></div></div>
 
 <script>
   /* =========================================================
@@ -184,14 +261,15 @@
   let COD = LS.get('lect_cod', ''), INI = LS.get('lect_ini', null), FORM = null, RESP = {}, PILA = [];
 
   /* ---------- Navegación entre pantallas ---------- */
-  const VISTAS = ['vEntrar','vInicio','vForm','vPres','vEval','vRes'];
-  const TITULOS = { vEntrar:'Portal del Lector', vInicio:'Portal del Lector', vForm:'Formaciones', vPres:'Formación', vEval:'Evaluación', vRes:'Resultado' };
+  const VISTAS = ['vEntrar','vInicio','vForm','vPres','vEval','vRes','vJor','vJorOk'];
+  const TITULOS = { vEntrar:'Portal del Lector', vInicio:'Portal del Lector', vForm:'Formaciones', vPres:'Formación', vEval:'Evaluación', vRes:'Resultado', vJor:'Mi jornada', vJorOk:'Mi jornada' };
   function ver(v, apilar){
     if (apilar !== false) { const act = VISTAS.find(x => !$(x).classList.contains('oculto')); if (act && act !== v) PILA.push(act); }
     VISTAS.forEach(x => $(x).classList.toggle('oculto', x !== v));
     $('titulo').innerHTML = esc(TITULOS[v]) + '<small>COMSEGSA Lecturas</small>';
     $('atras').classList.toggle('oculto', v === 'vInicio' || v === 'vEntrar');
     if (v !== 'vPres') { $('pFrame').src = 'about:blank'; $('pVideo').src = 'about:blank'; }
+    if (v !== 'vJor' && typeof detenerJor === 'function') { detenerJor(); }
     window.scrollTo(0, 0);
   }
   $('atras').onclick = () => {
@@ -223,6 +301,7 @@
   /* ---------- Inicio ---------- */
   function cargar(){
     if (!COD) return;
+    enviarCola(false);
     $('vInicio').classList.add('cargando');
     api('inicio', [COD]).then(pintarInicio)
       .catch(e => { if (/no está en el listado/.test(e.message)) { $('cambiar').click(); } toast('⚠ ' + e.message, 5000); })
@@ -238,6 +317,17 @@
       else { $(el).innerHTML = '<span class="no">✗ Todavía no lo has enviado</span>'; $(go).classList.remove('oculto'); }
     };
     st(d.hoy.ck, 'stCk', 'goCk'); st(d.hoy.as, 'stAs', 'goAs');
+    // Prueba de alcohol y caminata del mes (las registra el supervisor)
+    $('bMes').classList.toggle('oculto', !d.mes);
+    if (d.mes) {
+      const corto = n => String(n || '').split(' ').filter(Boolean).slice(0, 2).join(' ');
+      const mes = (lista, el, que) => {
+        const u = lista[lista.length - 1];
+        $(el).innerHTML = u ? '<span class="ok">✓ ' + (lista.length > 1 ? lista.length + ' este mes · última' : 'Realizada') + ' el ' + esc(fechaBonita(u.f).slice(0, 5)) + (u.aud || u.sup ? ' por ' + esc(corto(u.aud || u.sup)) : '') + '</span>'
+                               : '<span class="pend">⏳ Aún no te han realizado ' + que + ' este mes</span>';
+      };
+      mes(d.mes.alc, 'stAlc', 'una prueba'); mes(d.mes.cam, 'stCam', 'una caminata');
+    }
     const pend = d.formaciones.filter(f => !f.aprobada);
     $('bdg').textContent = pend.length; $('bdg').classList.toggle('oculto', !pend.length);
     $('formSub').textContent = pend.length ? pend.length + ' pendiente' + (pend.length > 1 ? 's' : '') : (d.formaciones.length ? '✓ Al día' : 'Capacitaciones');
@@ -246,7 +336,27 @@
     $('listaPend').innerHTML = pend.map(itemForm).join('');
     pintarFormaciones();
     enlazarItems();
+    pintarJor(); cumple();
   }
+  function hojaL(html){ $('hojaLC').innerHTML = html; $('hojaL').classList.remove('oculto'); $('hojaL').querySelector('.hbox').scrollTop = 0; }
+  $('hojaLX').onclick = () => $('hojaL').classList.add('oculto');
+  $('hojaL').onclick = e => { if (e.target === $('hojaL')) $('hojaL').classList.add('oculto'); };
+  const diasDesde = f => { const d = Math.round((new Date(hoyLocal() + 'T12:00') - new Date(f + 'T12:00')) / 864e5); return d <= 0 ? 'hoy' : d === 1 ? 'hace 1 día' : 'hace ' + d + ' días'; };
+  const mesTxt = () => new Date().toLocaleDateString('es-GT', { month: 'long', year: 'numeric' });
+  $('rowAlc').onclick = () => {
+    const L = INI && INI.mes ? INI.mes.alc.slice().reverse() : [];
+    hojaL('<h3>🧪 Pruebas de alcohol</h3><div class="sub">' + esc(mesTxt()) + ' · ' + L.length + ' realizada' + (L.length === 1 ? '' : 's') + (L.length ? ' · última ' + diasDesde(L[0].f) : '') + '</div>' +
+      (L.length ? L.map(a => '<div class="reg"><b class="t">' + esc(fechaBonita(a.f)) + (a.h ? ' · ' + esc(a.h) : '') + '</b><span>Aplicó:</span> ' + esc(a.aud || '—') + (a.lug ? '<br><span>Lugar:</span> ' + esc(a.lug) : '') +
+        '<br><span>Resultado:</span> <b style="color:' + (a.pos ? '#B00000' : '#0B6B3D') + '">' + (a.pos ? 'Positivo' : 'Negativo') + '</b>' + (a.com ? '<br><span>Comentario:</span> ' + esc(a.com) : '') + '</div>').join('')
+        : '<p class="desc">Aún no te han realizado una prueba de alcohol este mes.</p>'));
+  };
+  $('rowCam').onclick = () => {
+    const L = INI && INI.mes ? INI.mes.cam.slice().reverse() : [];
+    hojaL('<h3>🚶 Caminatas de seguridad</h3><div class="sub">' + esc(mesTxt()) + ' · ' + L.length + ' realizada' + (L.length === 1 ? '' : 's') + (L.length ? ' · última ' + diasDesde(L[0].f) : '') + '</div>' +
+      (L.length ? L.map(c => '<div class="reg"><b class="t">' + esc(fechaBonita(c.f)) + (c.tipo ? ' · ' + esc(c.tipo) : '') + '</b><span>Supervisor:</span> ' + esc(c.sup || '—') + (c.it ? '<br><span>Itinerario:</span> ' + esc(c.it) : '') + (c.loc ? '<br><span>Localidad:</span> ' + esc(tipoTitulo(c.loc)) : '') +
+        (c.susp ? '<br><b style="color:#B00000">⛔ Se suspendieron labores</b>' : '') + (c.epp ? '<br><b style="color:#8A4B00">🦺 Reposición de EPP' + (c.dot ? ': ' + esc(c.dot) : '') + '</b>' : '') + '</div>').join('')
+        : '<p class="desc">Aún no te han realizado una caminata de seguridad este mes.</p>'));
+  };
   function itemForm(f){
     if (f.aprobada) return '<div class="fl" data-id="'+esc(f.id)+'"><div class="ic a">✅</div><div class="tx"><b>'+esc(f.t)+'</b><small>Aprobada con '+f.mejor+'%'+(f.fechaAprob ? ' el '+esc(f.fechaAprob) : '')+'</small></div><div class="fx">›</div></div>';
     const tags = (f.vencida ? '<span class="tag r">Vencida el '+esc(fechaBonita(f.lim))+'</span> ' : f.lim ? '<span class="tag n">Fecha límite: '+esc(fechaBonita(f.lim))+'</span> ' : '') +
@@ -334,6 +444,260 @@
       $('rRepasar').onclick = () => { mostrarPres(); ver('vPres', false); PILA = ['vInicio','vForm']; };
     }
     $('rFin').onclick = () => { cargar(); ver('vInicio', false); PILA = []; };
+  }
+
+
+  /* =========================================================
+     JORNADA: inicio y fin de labores con foto del rostro, GPS y hora del servidor
+     ========================================================= */
+  const FACE_CDN = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/';
+  let JT = null;                       // marca en curso { tipo, stream, gps, watch, foto, rostros, conf, sinCam, sinVerif, t }
+  let FACE = null;                     // promesa de carga del verificador
+  const hoyLocal = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  const horaDe = ms => { const d = new Date(ms); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+  const cola = () => LS.get('jor_cola', []).filter(x => x.cod === COD);
+  function cargarFace(){
+    if (FACE) return FACE;
+    FACE = new Promise((ok, mal) => {
+      if (window.faceapi) return ok();
+      const s = document.createElement('script'); s.src = FACE_CDN + 'dist/face-api.js';
+      s.onload = () => ok(); s.onerror = () => mal(new Error('No se pudo cargar el verificador'));
+      document.head.appendChild(s);
+    }).then(() => faceapi.nets.tinyFaceDetector.loadFromUri(FACE_CDN + 'model/'))
+      .catch(e => { FACE = null; throw e; });
+    return FACE;
+  }
+  // Modelos para comparar con el rostro registrado (solo se descargan si el lector tiene registro, ~6.5 MB una sola vez)
+  let REC = null;
+  function cargarRec(){
+    if (REC) return REC;
+    REC = cargarFace().then(() => Promise.all([faceapi.nets.faceLandmark68TinyNet.loadFromUri(FACE_CDN + 'model/'), faceapi.nets.faceRecognitionNet.loadFromUri(FACE_CDN + 'model/')]))
+      .catch(e => { REC = null; throw e; });
+    return REC;
+  }
+  // Distancia entre rostros → % de coincidencia (0.30 o menos = 100 %, 0.70 o más = 0 %)
+  const pctCoinc = d => Math.max(0, Math.min(100, Math.round((0.70 - d) / 0.40 * 100)));
+  async function compararRostro(fuente){
+    const r = await faceapi.detectSingleFace(fuente, new faceapi.TinyFaceDetectorOptions({ inputSize: 416, scoreThreshold: 0.4 })).withFaceLandmarks(true).withFaceDescriptor();
+    if (!r) return null;
+    const dist = Math.min(...INI.rostro.map(ref => faceapi.euclideanDistance(r.descriptor, ref)));
+    return pctCoinc(dist);
+  }
+  // Cuenta solo rostros de buen tamaño (que ocupen al menos 12% del ancho) para que no sirva una cara lejana o una foto en una pared
+  async function contarRostros(fuente, ancho){
+    const r = await faceapi.detectAllFaces(fuente, new faceapi.TinyFaceDetectorOptions({ inputSize: 320, scoreThreshold: 0.5 }));
+    const ok = r.filter(x => x.box.width >= ancho * 0.12);
+    return { n: ok.length, conf: ok.length ? Math.max(...ok.map(x => x.score)) : 0 };
+  }
+
+  /* Marcas del día (servidor + las guardadas sin señal), en orden: inicio → fin → inicio → fin */
+  function estadoJor(){
+    const j = (INI && INI.jornada) || {}, q = cola().filter(x => x.fecha === hoyLocal());
+    const m = (j.m || []).map(x => Object.assign({}, x)).concat(q.map(x => ({ tp: x.tipo, h: horaDe(x.horaTel), al: [], cola: true })));
+    m.sort((a, b) => a.h.localeCompare(b.h));
+    const tramos = []; m.forEach(x => { if (x.tp === 'INICIO') tramos.push({ ini: x, fin: null }); else if (tramos.length && !tramos[tramos.length - 1].fin) tramos[tramos.length - 1].fin = x; });
+    const ult = m[m.length - 1];
+    return { m, tramos, abierto: !!(ult && ult.tp === 'INICIO'), ini: tramos[0] ? tramos[0].ini : null, fin: ult && ult.tp === 'FIN' ? ult : null };
+  }
+  const minH = h => +h.slice(0, 2) * 60 + +h.slice(3, 5);
+  const durH = m => Math.floor(m / 60) + ' h ' + String(m % 60).padStart(2, '0') + ' min';
+  function pintarJor(){
+    if (!INI) return;
+    const E = estadoJor(), { ini, fin, tramos } = E, cel = (el, x) => { $(el).querySelector('b').textContent = x ? x.h : '--:--'; $(el).className = 'jc' + (x ? (x.al && x.al.length ? ' al' : ' ok') : ''); };
+    cel('jIni', ini); cel('jFin', E.abierto ? null : fin);
+    const tot = tramos.filter(t => t.fin).reduce((s, t) => s + Math.max(0, minH(t.fin.h) - minH(t.ini.h)), 0);
+    $('jDur').querySelector('b').textContent = tramos.some(t => t.fin) ? durH(tot) : '—';
+    $('jTramos').innerHTML = tramos.length > 1 ? tramos.map((t, i) => '<div class="jtr"><span>Itinerario ' + (i + 1) + '</span><b>' + t.ini.h + ' – ' + (t.fin ? t.fin.h : '<span style="color:#8A4B00">en curso</span>') + '</b><small>' + (t.fin ? durH(Math.max(0, minH(t.fin.h) - minH(t.ini.h))) : '') + '</small></div>').join('') : '';
+    const b = $('jBtn'), n = tramos.length;
+    if (!n) { b.textContent = '▶️ MARCAR INICIO DE JORNADA'; b.className = 'btn verde'; b.disabled = false; $('jAyuda').innerHTML = 'Marca el <b>inicio</b> al tomar tu <b>primera lectura</b> del itinerario.'; }
+    else if (E.abierto) { b.textContent = '⏹️ MARCAR FIN' + (n > 1 ? ' DEL ITINERARIO ' + n : ' DE JORNADA'); b.className = 'btn rojo'; b.disabled = false; $('jAyuda').innerHTML = 'Marca el <b>fin</b> al tomar tu <b>última lectura</b> del itinerario.'; }
+    else if (n >= 4) { b.textContent = '✅ Jornada completa'; b.className = 'btn sec'; b.disabled = true; $('jAyuda').innerHTML = '¡Buen trabajo! Ya marcaste tus itinerarios de hoy.'; }
+    else { b.textContent = '▶️ INICIAR OTRO ITINERARIO'; b.className = 'btn sec'; b.disabled = false; $('jAyuda').innerHTML = '✅ <b>Jornada completa.</b> Si hoy te toca <b>otro itinerario</b>, marca su inicio con la primera lectura.'; }
+    const q = cola();
+    $('jCola').innerHTML = q.length ? '<p class="javiso">📶 ' + q.length + ' marca' + (q.length > 1 ? 's' : '') + ' guardada' + (q.length > 1 ? 's' : '') + ' en el teléfono, se enviará' + (q.length > 1 ? 'n' : '') + ' cuando tengas señal. <button type="button" id="jReint">Enviar ahora</button></p>' : '';
+    if ($('jReint')) $('jReint').onclick = () => enviarCola(true);
+    if (E.m.some(x => x.al && x.al.length) && !$('jCola').innerHTML) $('jCola').innerHTML = '<p class="javiso r">⚠️ Tu marca tiene observaciones y fue enviada a tu supervisor.</p>';
+  }
+  $('jBtn').onclick = () => { const E = estadoJor(); abrirJor(E.abierto ? 'FIN' : 'INICIO', E.tramos.length + (E.abierto ? 0 : 1)); };
+
+  function abrirJor(tipo, tramo){
+    JT = { tipo, tramo, gps: null, foto: '', rostros: 0, conf: 0, sinCam: false, sinVerif: false, envioId: Date.now().toString(36) + Math.random().toString(36).slice(2, 7) };
+    $('jTit').textContent = (tipo === 'INICIO' ? '▶️ Inicio' : '⏹️ Fin') + (tramo > 1 ? ' del itinerario ' + tramo : ' de jornada');
+    $('jSub').innerHTML = tipo === 'INICIO' ? 'Márcalo al tomar tu <b>primera lectura</b>. Pon tu cara dentro del óvalo y toma la foto.' : 'Márcalo al tomar tu <b>última lectura</b>. Pon tu cara dentro del óvalo y toma la foto.';
+    $('jEnviar').textContent = tipo === 'INICIO' ? '✅ CONFIRMAR INICIO' : '✅ CONFIRMAR FIN';
+    $('jEnviar').className = 'btn ' + (tipo === 'INICIO' ? 'verde' : 'rojo') + ' oculto';
+    $('jIt').value = LS.get('jor_it', ''); $('jLoc').value = LS.get('jor_loc', '');
+    const est = INI.oficinas || {}, mio = INI.lector.o, ult = LS.get('jor_of', '') || mio;
+    $('jOf').innerHTML = Object.keys(est).map(r => '<optgroup label="' + esc(r) + '">' + est[r].map(o => '<option' + (o === ult ? ' selected' : '') + '>' + esc(o) + '</option>').join('') + '</optgroup>').join('') || '<option>' + esc(mio) + '</option>';
+    if (!$('jOf').value) $('jOf').value = mio;
+    const apoyo = () => $('jOfAp').textContent = $('jOf').value !== mio ? '↪ Apoyo a otra oficina (tu oficina es ' + mio + ')' : '';
+    $('jOf').onchange = apoyo; apoyo();
+    modoCamara(true); ver('vJor');
+    iniciarGps(); iniciarCamara();
+    $('jFace').textContent = '🙂 Preparando verificación de rostro…';
+    if (INI.rostro) cargarRec().catch(() => {});
+    cargarFace().then(() => { if (JT) { $('jFace').textContent = '🙂 Pon tu cara dentro del óvalo'; vigilar(); } })
+      .catch(() => { if (JT) { JT.sinVerif = true; $('jFace').innerHTML = '<span class="no">⚠ No se pudo cargar el verificador de rostro</span>'; } });
+  }
+  function modoCamara(on){
+    $('jVid').classList.toggle('oculto', !on); $('jGuia').classList.toggle('oculto', !on); $('jFotoImg').classList.toggle('oculto', on);
+    $('jFoto').classList.toggle('oculto', !on); $('jOtra').classList.toggle('oculto', on); $('jEnviar').classList.toggle('oculto', on);
+    $('jForzar').classList.add('oculto'); $('jRes').innerHTML = '';
+  }
+  async function iniciarCamara(){
+    $('jCamEst').textContent = '';
+    try {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('sin cámara');
+      JT.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 720 }, height: { ideal: 960 } }, audio: false });
+      if ($('vJor').classList.contains('oculto')) { JT.stream.getTracks().forEach(t => t.stop()); JT.stream = null; return; }
+      $('jVid').srcObject = JT.stream; await $('jVid').play().catch(() => {});
+    } catch (e) {
+      // Sin acceso a la cámara en vivo: se usa la cámara del teléfono y queda señalado
+      JT.sinCam = true;
+      $('jCamEst').innerHTML = '<b>No se pudo abrir la cámara.</b><br>Permite el acceso a la cámara para esta app, o toca el botón para usar la cámara del teléfono.';
+      $('jFoto').textContent = '📸 ABRIR CÁMARA DEL TELÉFONO';
+    }
+  }
+  function detenerJor(){
+    if (!JT) return;
+    if (JT.stream) JT.stream.getTracks().forEach(t => t.stop());
+    if (JT.watch != null) navigator.geolocation.clearWatch(JT.watch);
+    clearTimeout(JT.vig); JT.stream = null; JT.watch = null;
+  }
+  function iniciarGps(){
+    $('jGps').textContent = '📍 Buscando ubicación…';
+    if (!navigator.geolocation) { $('jGps').innerHTML = '<span class="no">📍 Este teléfono no da ubicación</span>'; return; }
+    JT.watch = navigator.geolocation.watchPosition(p => {
+      if (!JT) return;
+      if (!JT.gps || p.coords.accuracy < JT.gps.accuracy) JT.gps = { lat: p.coords.latitude, lng: p.coords.longitude, accuracy: p.coords.accuracy };
+      $('jGps').innerHTML = '<span class="ok">📍 Ubicación lista (±' + Math.round(JT.gps.accuracy) + ' m)</span>';
+    }, e => { if (JT && !JT.gps) $('jGps').innerHTML = '<span class="no">📍 Activa la ubicación (GPS) del teléfono</span>'; }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 });
+  }
+  // Mientras la cámara está abierta, avisa si ve un rostro (ayuda a encuadrar)
+  async function vigilar(){
+    if (!JT || !JT.stream || $('jVid').classList.contains('oculto')) return;
+    try { const v = $('jVid'); if (v.videoWidth) { const r = await contarRostros(v, v.videoWidth); $('jFace').innerHTML = r.n ? '<span class="ok">🙂 Rostro detectado, ya puedes tomar la foto</span>' : '🙂 Pon tu cara dentro del óvalo'; $('jGuia').classList.toggle('ok', !!r.n); } } catch (e) {}
+    if (JT) JT.vig = setTimeout(vigilar, 700);
+  }
+  $('jFoto').onclick = () => {
+    if (JT.sinCam) { $('jFile').value = ''; $('jFile').click(); return; }
+    const v = $('jVid'); if (!v.videoWidth) return toast('Espera a que abra la cámara');
+    tomarDe(v, v.videoWidth, v.videoHeight);
+  };
+  $('jFile').onchange = e => { const f = e.target.files[0]; if (!f) return; const img = new Image(); img.onload = () => { tomarDe(img, img.width, img.height); URL.revokeObjectURL(img.src); }; img.src = URL.createObjectURL(f); };
+  async function tomarDe(fuente, w0, h0){
+    JT.t = Date.now();
+    const k = Math.min(1, 900 / Math.max(w0, h0)), c = $('jCan');
+    c.width = Math.round(w0 * k); c.height = Math.round(h0 * k);
+    const x = c.getContext('2d'); x.drawImage(fuente, 0, 0, c.width, c.height);
+    modoCamara(false); $('jEnviar').classList.add('oculto'); $('jOtra').classList.add('oculto');
+    $('jRes').innerHTML = '<p class="javiso">⏳ Verificando rostro…</p>';
+    let r = { n: 0, conf: 0 };
+    if (!JT.sinVerif) { try { await cargarFace(); r = await contarRostros(c, c.width); } catch (e) { JT.sinVerif = true; } }
+    JT.rostros = r.n; JT.conf = r.conf; JT.coinc = null;
+    if (r.n && INI.rostro && !JT.sinVerif) {
+      $('jRes').innerHTML = '<p class="javiso">⏳ Comparando con tu rostro registrado…</p>';
+      try { await cargarRec(); const fuente = document.createElement('canvas'); fuente.width = c.width; fuente.height = c.height; fuente.getContext('2d').drawImage(c, 0, 0); JT.coinc = await compararRostro(fuente); } catch (e) { JT.coinc = null; }
+    }
+    $('jOtra').classList.remove('oculto'); $('jEnviar').classList.remove('oculto');
+    // Marca de agua con los datos de la marca
+    const l = INI.lector, g = JT.gps, bh = Math.round(c.height * 0.15), fs = Math.max(12, Math.round(bh / 4.4));
+    x.fillStyle = 'rgba(0,31,110,.82)'; x.fillRect(0, c.height - bh, c.width, bh);
+    x.fillStyle = '#E60000'; x.fillRect(0, c.height - bh, c.width, Math.max(3, bh * 0.05));
+    x.fillStyle = '#fff'; x.font = 'bold ' + fs + 'px Arial';
+    x.fillText((JT.tipo === 'INICIO' ? 'INICIO' : 'FIN') + ' DE JORNADA · ' + new Date(JT.t).toLocaleDateString('es-GT') + ' ' + horaDe(JT.t), fs * 0.6, c.height - bh + fs * 1.45);
+    x.font = fs * 0.85 + 'px Arial';
+    x.fillText(l.c + ' · ' + l.n, fs * 0.6, c.height - bh + fs * 2.6);
+    x.fillText(g ? g.lat.toFixed(5) + ', ' + g.lng.toFixed(5) + ' (±' + Math.round(g.accuracy) + ' m)' : 'Sin ubicación GPS', fs * 0.6, c.height - bh + fs * 3.65);
+    JT.foto = c.toDataURL('image/jpeg', 0.72);
+    $('jFotoImg').src = JT.foto;
+    if (JT.sinVerif) $('jRes').innerHTML = '<p class="javiso r">⚠️ No se pudo verificar el rostro (revisa tu señal). Si confirmas, tu supervisor lo revisará.</p>';
+    else if (r.n && JT.coinc != null) {
+      const p = JT.coinc;
+      $('jRes').innerHTML = p >= 55 ? '<p class="javiso v">✅ Rostro verificado · coincide ' + p + '% con tu registro</p>'
+        : p >= 40 ? '<p class="javiso r" style="background:#FFF1DC;color:#8A4B00">⚠️ Coincidencia baja con tu registro (' + p + '%).<br>Quítate gorra y lentes, ponte de frente y con buena luz, y toma la foto de nuevo. Si la envías así, tu supervisor la revisará.</p>'
+        : '<p class="javiso r">❌ <b>El rostro no coincide con tu registro (' + p + '%).</b><br>Toma la foto de nuevo de frente y con buena luz. Si la envías así, se reportará a tu supervisor.</p>';
+    }
+    else if (r.n) $('jRes').innerHTML = '<p class="javiso v">✅ Rostro verificado</p>' + (INI.rostro && !JT.sinVerif ? '<small style="color:var(--t2)">No se pudo comparar con tu registro.</small>' : '');
+    else {
+      $('jRes').innerHTML = '<p class="javiso r">❌ <b>No se detectó tu rostro.</b><br>La foto debe mostrar tu cara de frente, con buena luz. Toma la foto de nuevo.</p>';
+      $('jEnviar').classList.add('oculto'); $('jForzar').classList.remove('oculto');
+    }
+  }
+  $('jOtra').onclick = () => { modoCamara(true); if (JT.sinCam) $('jFoto').textContent = '📸 ABRIR CÁMARA DEL TELÉFONO'; else vigilar(); };
+  $('jForzar').onclick = () => { if (confirm('La foto no tiene un rostro. Se enviará como POSIBLE FALSIFICACIÓN y tu supervisor recibirá una alerta. ¿Enviar de todos modos?')) enviarJor(); };
+  $('jEnviar').onclick = () => enviarJor();
+  // Nombres propios con mayúscula inicial: "san juan SACATEPÉQUEZ" → "San Juan Sacatepéquez"
+  const tipoTitulo = s => { const m = ['de', 'del', 'la', 'las', 'los', 'el', 'y', 'e', 'en']; return String(s || '').replace(/\s+/g, ' ').trim().toLowerCase().split(' ').map((p, i) => i && m.includes(p) ? p : p.charAt(0).toUpperCase() + p.slice(1)).join(' '); };
+  $('jLoc').addEventListener('blur', () => { $('jLoc').value = tipoTitulo($('jLoc').value); });
+  function datosJor(){
+    const g = JT.gps;
+    $('jLoc').value = tipoTitulo($('jLoc').value);
+    LS.set('jor_it', $('jIt').value.trim()); LS.set('jor_loc', $('jLoc').value); LS.set('jor_of', $('jOf').value);
+    return { tipo: JT.tipo, foto: JT.foto, rostros: JT.rostros, confianza: JT.conf, sinCamara: JT.sinCam, sinVerificar: JT.sinVerif,
+             lat: g ? g.lat : '', lng: g ? g.lng : '', precision: g ? g.accuracy : '', horaTel: JT.t, itinerario: $('jIt').value.trim(), oficina: $('jOf').value, localidad: $('jLoc').value, coincidencia: JT.coinc == null ? '' : JT.coinc, envioId: JT.envioId };
+  }
+  function enviarJor(){
+    if (!$('jIt').value.trim()) { $('jIt').focus(); return toast('Escribe el No. de itinerario'); }
+    if (!$('jLoc').value.trim()) { $('jLoc').focus(); return toast('Escribe la localidad'); }
+    const d = datosJor(), b = $('jEnviar'); b.disabled = true; $('jForzar').disabled = true; b.textContent = 'ENVIANDO…';
+    api('marcarJornada', [COD, d]).then(r => { detenerJor(); mostrarJorOk(r, false); cargar(); })
+      .catch(e => {
+        if (e.servidor) { toast('⚠ ' + e.message, 6000); return; }
+        // Sin señal: se guarda en el teléfono y se envía después con la hora en que se tomó
+        const q = LS.get('jor_cola', []); q.push(Object.assign(d, { cod: COD, fecha: hoyLocal(), diferida: true })); LS.set('jor_cola', q);
+        detenerJor(); mostrarJorOk({ tipo: d.tipo, hora: horaDe(d.horaTel), alertas: [], tramo: JT.tramo }, true); pintarJor();
+      })
+      .finally(() => { b.disabled = false; $('jForzar').disabled = false; b.textContent = JT && JT.tipo === 'FIN' ? '✅ CONFIRMAR FIN' : '✅ CONFIRMAR INICIO'; });
+  }
+  function mostrarJorOk(r, enCola){
+    const ini = r.tipo === 'INICIO';
+    $('jOkBox').innerHTML = '<div class="big">' + (enCola ? '📶' : r.alertas && r.alertas.length ? '⚠️' : ini ? '🚀' : '🏁') + '</div>' +
+      '<div class="nota ' + (ini ? 'ok' : 'no') + '" style="font-size:40px">' + esc(r.hora) + '</div>' +
+      '<p><b>' + (ini ? 'Inicio' : 'Fin') + (r.tramo > 1 ? ' del itinerario ' + r.tramo : ' de jornada') + ' ' + (enCola ? 'guardado en tu teléfono' : 'registrado') + '</b></p>' +
+      (enCola ? '<p style="color:var(--t2)">No hay señal. La marca quedó guardada con la hora en que tomaste la foto y se enviará sola cuando tengas internet.</p>' :
+       r.alertas && r.alertas.length ? '<p style="color:#B00000">Tu marca tiene observaciones y fue enviada a tu supervisor:<br><b>' + r.alertas.map(esc).join('<br>') + '</b></p>' :
+       '<p style="color:var(--t2)">' + (ini ? '¡Buena jornada! Recuerda marcar el fin con tu última lectura.' : '¡Gracias por tu trabajo! Si tienes otro itinerario hoy, marca su inicio con la primera lectura.') + '</p>') +
+      '<div style="height:10px"></div><button class="btn" type="button" id="jOkFin">Listo</button>';
+    $('jOkFin').onclick = () => { ver('vInicio', false); PILA = []; };
+    ver('vJorOk'); PILA = ['vInicio'];
+  }
+  let ENVIANDO = false;
+  async function enviarCola(avisar){
+    if (ENVIANDO) return; const q = LS.get('jor_cola', []); if (!q.length) return;
+    ENVIANDO = true; let ok = 0;
+    for (const x of q.slice()) {
+      try { await api('marcarJornada', [x.cod, x]); ok++; LS.set('jor_cola', LS.get('jor_cola', []).filter(y => y.envioId !== x.envioId)); }
+      catch (e) { if (e.servidor) { LS.set('jor_cola', LS.get('jor_cola', []).filter(y => y.envioId !== x.envioId)); toast('⚠ ' + e.message, 6000); } else { if (avisar) toast('Todavía no hay señal. Se intentará de nuevo.'); break; } }
+    }
+    ENVIANDO = false;
+    if (ok) { toast('✓ ' + ok + ' marca' + (ok > 1 ? 's' : '') + ' de jornada enviada' + (ok > 1 ? 's' : '')); cargar(); } else pintarJor();
+  }
+  window.addEventListener('online', () => enviarCola(false));
+
+  /* ---------- Cumpleaños ---------- */
+  function cumple(){
+    const l = INI.lector, nom = l.n.split(' ')[0];
+    $('cardCumple').classList.toggle('oculto', !INI.cumple);
+    if (!INI.cumple) return;
+    $('cumpleNom').textContent = nom;
+    const k = 'cumple_' + l.c + '_' + hoyLocal(); if (LS.get(k, false)) return;
+    LS.set(k, true);
+    $('feliz').innerHTML = '<canvas id="confeti"></canvas><div class="fbox"><div style="font-size:64px;line-height:1">🎂</div><h2>¡Feliz cumpleaños,<br>' + esc(nom) + '!</h2>' +
+      '<p>Toda la familia de <b>COMSEGSA Lecturas</b> te desea un día lleno de alegría y bendiciones.</p><p>Gracias por tu esfuerzo y compromiso en cada lectura. ¡Disfruta tu día y cuídate mucho en tu ruta! 🎉</p>' +
+      '<button class="btn rojo" type="button" id="fCerrar">¡Gracias! 🥳</button></div>';
+    $('feliz').classList.remove('oculto'); $('fCerrar').onclick = () => $('feliz').classList.add('oculto');
+    const cv = $('confeti'), cx = cv.getContext('2d'); cv.width = innerWidth; cv.height = innerHeight;
+    const col = ['#E60000', '#001F6E', '#F5B700', '#1E9E55', '#3B82F6', '#FF7AB6'];
+    const P = Array.from({ length: 140 }, () => ({ x: Math.random() * cv.width, y: -20 - Math.random() * cv.height, w: 6 + Math.random() * 6, h: 8 + Math.random() * 8, v: 2 + Math.random() * 3, r: Math.random() * 6, vr: (Math.random() - .5) * .2, c: col[Math.floor(Math.random() * col.length)] }));
+    const t0 = performance.now();
+    (function cae(t){
+      if ($('feliz').classList.contains('oculto') || t - t0 > 9000) { cx.clearRect(0, 0, cv.width, cv.height); return; }
+      cx.clearRect(0, 0, cv.width, cv.height);
+      P.forEach(p => { p.y += p.v; p.x += Math.sin((t + p.r * 100) / 600); p.r += p.vr; if (p.y > cv.height + 20 && t - t0 < 6000) p.y = -20;
+        cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c; cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); cx.restore(); });
+      requestAnimationFrame(cae);
+    })(t0);
   }
 
   /* ---------- Inicio de la app ---------- */
