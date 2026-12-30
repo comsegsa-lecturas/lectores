@@ -709,5 +709,31 @@
   window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); pInst = e; $('instalar').style.display = 'flex'; });
   $('btnInstalar').onclick = async () => { if (!pInst) return; pInst.prompt(); await pInst.userChoice; pInst = null; $('instalar').style.display = 'none'; };
 </script>
+<script>
+/* Registro de uso para la Auditoría de Lector (Jefatura de Operaciones): avisa cuando el lector abre o vuelve a la app.
+   Si no hay señal, guarda el aviso en el teléfono y lo envía después. */
+(function(){
+  var URL = 'https://script.google.com/macros/s/AKfycbyzdqvTFZUJGy0C3iYMPdD-kJsAJ-MOpllQULZ1Jw8tn8qzzb-FoceM83gj5UFzceLC/exec', APP = 'Portal del Lector', COLA = 'comsegsa_uso_cola', CADA = 10 * 60000;
+  function g(k){ try { var v = localStorage.getItem(k); try { return JSON.parse(v); } catch (e) { return v; } } catch (e) { return null; } }
+  function s(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function codigo(){ var c = g('lect_cod') || g('chk_ultimo_cod') || g('asst_ultimo_cod') || (g('comsegsa_err_ultimo') || {}).codigo || ''; return String(c || '').replace(/\D/g, '').slice(0, 8); }
+  function disp(){ var d = g('comsegsa_disp'); if (!d) { d = Math.random().toString(36).slice(2, 10); s('comsegsa_disp', d); } return d; }
+  function ahora(){ var d = new Date(), p = function(n){ return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()); }
+  var enviando = false;
+  function enviar(){
+    var cola = g(COLA) || []; if (!cola.length || enviando || navigator.onLine === false) return; enviando = true; var lote = cola.slice(0, 30);
+    fetch(URL, { method: 'POST', body: JSON.stringify({ accion: 'pingLector', args: [lote] }), headers: { 'Content-Type': 'text/plain;charset=utf-8' } })
+      .then(function(r){ return r.json(); }).then(function(j){ enviando = false; if (j && j.ok) { var c2 = g(COLA) || []; s(COLA, c2.slice(lote.length)); if (c2.length > lote.length) setTimeout(enviar, 1500); } })
+      .catch(function(){ enviando = false; });
+  }
+  function marcar(ev){
+    var k = 'comsegsa_uso_ult_' + APP, u = g(k) || 0; if (Date.now() - u < CADA) return enviar();
+    s(k, Date.now()); var cola = (g(COLA) || []).slice(-200); cola.push({ c: codigo(), app: APP, ev: ev, t: ahora(), d: disp() }); s(COLA, cola); enviar();
+  }
+  marcar('Abrió la app');
+  document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'visible') marcar('Volvió a la app'); });
+  window.addEventListener('online', enviar);
+})();
+</script>
 </body>
 </html>
