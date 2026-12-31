@@ -23,6 +23,12 @@
   input{width:100%;font-size:20px;padding:13px;border:1.5px solid var(--borde);border-radius:10px;text-align:center;letter-spacing:.1em;font-family:inherit}
   input:focus{outline:none;border-color:var(--azul2);box-shadow:0 0 0 3px rgba(11,47,143,.15)}
   .btn{display:block;width:100%;border:0;border-radius:12px;padding:15px;font-size:16px;font-weight:800;font-family:inherit;background:var(--azul);color:#fff;text-align:center;text-decoration:none}
+  .quien{display:flex;align-items:center;gap:14px;text-align:left;background:#EEF3FF;border-radius:14px;padding:14px;margin:6px 0 16px}
+  .quien b{display:block;font-size:17px;color:var(--azul2)}.quien span{color:#5B6478;font-size:14px}
+  .qAv{flex:0 0 52px;height:52px;border-radius:50%;background:var(--azul);color:#fff;font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center}
+  .nac{display:flex;gap:8px;margin:12px 0 14px}.nac div{flex:1;text-align:left}.nac div:first-child{flex:.8}.nac div:last-child{flex:1.1}
+  .nac label{display:block;font-size:12px;font-weight:700;color:#5B6478;margin-bottom:4px}
+  .nac select{width:100%;padding:13px 8px;font-size:17px;border:1.5px solid #D5DBE8;border-radius:12px;background:#fff;font-family:inherit}
   .btn.rojo{background:var(--rojo)}.btn.verde{background:var(--verde)}.btn.sec{background:#EEF3FF;color:var(--azul2)}
   .btn:disabled{opacity:.5}
   .hola{display:flex;align-items:center;gap:12px}
@@ -123,10 +129,26 @@
     <div class="card" style="text-align:center;margin-top:20px">
       <div style="font-size:44px">👷</div>
       <h2 style="text-transform:none;font-size:20px;letter-spacing:0">Bienvenido</h2>
-      <p class="desc">Escribe tu <b>código de trabajador</b>. Solo se pide una vez.</p>
-      <input id="cod" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="Ej. 477">
-      <div style="height:12px"></div>
-      <button class="btn" id="btnEntrar" type="button">Entrar</button>
+      <div id="paso1">
+        <p class="desc">Escribe tu <b>código de trabajador</b>.</p>
+        <input id="cod" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="Ej. 477">
+        <div style="height:12px"></div>
+        <button class="btn" id="btnEntrar" type="button">Siguiente</button>
+      </div>
+      <div id="paso2" class="oculto">
+        <p class="desc" style="margin-bottom:6px">¿Eres tú?</p>
+        <div class="quien"><div class="qAv" id="qAv"></div><div><b id="qNom"></b><span id="qOf"></span></div></div>
+        <button class="btn verde" id="btnSoy" type="button">Sí, soy yo</button>
+        <div style="height:10px"></div>
+        <button class="btn sec" id="btnNoSoy" type="button">No, cambiar código</button>
+      </div>
+      <div id="paso3" class="oculto">
+        <p class="desc" id="nacTxt">Para confirmar, escribe tu <b>fecha de nacimiento</b>.</p>
+        <div class="nac"><div><label>Día</label><select id="nDia"></select></div><div><label>Mes</label><select id="nMes"></select></div><div><label>Año</label><select id="nAnio"></select></div></div>
+        <button class="btn" id="btnNac" type="button">Entrar</button>
+        <div style="height:10px"></div>
+        <button class="btn sec" id="btnVolver" type="button">← Cambiar código</button>
+      </div>
     </div>
   </section>
 
@@ -248,9 +270,11 @@
 
   const $ = id => document.getElementById(id);
   function api(accion, args){
+    // Las acciones del lector van con su llave de sesión: "código*llave"
+    if (COD && TOK && args && args[0] === COD && accion !== 'identificar' && accion !== 'verificarNacimiento') args = [COD + '*' + TOK].concat(args.slice(1));
     const ctrl = new AbortController(), t = setTimeout(() => ctrl.abort(), 45000);
     return fetch(API_URL, { method:'POST', redirect:'follow', signal:ctrl.signal, headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({accion, args}) })
-      .then(r => r.json()).then(j => { clearTimeout(t); if (!j.ok) { const e = new Error(j.error); e.servidor = true; throw e; } return j.data; })
+      .then(r => r.json()).then(j => { clearTimeout(t); if (!j.ok) { const e = new Error(String(j.error).replace(/^SESION:\s*/, '')); e.servidor = true; if (/^SESION/.test(j.error)) { e.sesion = true; pedirIdentidad(); } throw e; } return j.data; })
       .catch(e => { clearTimeout(t); if (e.servidor) throw e; throw new Error('Sin conexión. Revisa tu señal e intenta de nuevo.'); });
   }
   function toast(t, ms){ const e=$('toast'); e.textContent=t; e.style.display='block'; clearTimeout(e._t); e._t=setTimeout(()=>e.style.display='none', ms||3500); }
@@ -258,6 +282,7 @@
   const LS = { get(k,d){ try{ const v = localStorage.getItem(k); return v==null ? d : JSON.parse(v); }catch(e){ return d; } }, set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
   const fechaBonita = f => { if (!f) return ''; const [y,m,d] = f.split('-'); return d+'/'+m+'/'+y; };
 
+  let TOK = LS.get('lect_tok', ''), IDENT = null;
   let COD = LS.get('lect_cod', ''), INI = LS.get('lect_ini', null), FORM = null, RESP = {}, PILA = [];
 
   /* ---------- Navegación entre pantallas ---------- */
@@ -287,16 +312,46 @@
     LS.set('asst_ultimo_cod', c); LS.set('chk_ultimo_cod', c);
     const m = LS.get('comsegsa_err_ultimo', {}) || {}; m.codigo = c; LS.set('comsegsa_err_ultimo', m);
   }
+  /* Entrar en 3 pasos: código → "¿Eres tú?" → fecha de nacimiento */
+  const MESES_N = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  (function(){ const a = new Date().getFullYear();
+    $('nDia').innerHTML = '<option value="">--</option>' + Array.from({length:31}, (_, i) => `<option>${String(i+1).padStart(2,'0')}</option>`).join('');
+    $('nMes').innerHTML = '<option value="">--</option>' + MESES_N.map((m, i) => `<option value="${String(i+1).padStart(2,'0')}">${m}</option>`).join('');
+    let h = '<option value="">--</option>'; for (let y = a - 16; y >= 1940; y--) h += `<option>${y}</option>`; $('nAnio').innerHTML = h; })();
+  function paso(n){ ['paso1','paso2','paso3'].forEach((p, i) => $(p).classList.toggle('oculto', i !== n - 1)); }
+  function pedirIdentidad(){ TOK = ''; LS.set('lect_tok', ''); $('cod').value = COD || $('cod').value; paso(1); ver('vEntrar', false); PILA = []; }
   $('btnEntrar').onclick = () => {
     const c = $('cod').value.trim();
     if (!c) return toast('Escribe tu código de trabajador');
     $('btnEntrar').disabled = true; $('btnEntrar').textContent = 'Buscando…';
-    api('inicio', [c]).then(d => { $('toast').style.display = 'none'; COD = c; LS.set('lect_cod', c); compartirCodigo(c); pintarInicio(d); ver('vInicio', false); PILA = []; })
+    api('identificar', [c]).then(d => { $('toast').style.display = 'none'; IDENT = d;
+        $('qAv').textContent = d.n.split(' ').filter(Boolean).slice(0,2).map(p => p[0]).join('').toUpperCase();
+        $('qNom').textContent = d.n; $('qOf').textContent = 'Código ' + d.c + ' · ' + d.o; paso(2); })
       .catch(e => toast('⚠ ' + e.message, 5000))
-      .finally(() => { $('btnEntrar').disabled = false; $('btnEntrar').textContent = 'Entrar'; });
+      .finally(() => { $('btnEntrar').disabled = false; $('btnEntrar').textContent = 'Siguiente'; });
+  };
+  $('btnNoSoy').onclick = $('btnVolver').onclick = () => { IDENT = null; $('cod').value = ''; paso(1); $('cod').focus(); };
+  $('btnSoy').onclick = () => {
+    $('nacTxt').innerHTML = IDENT && IDENT.nuevo ? 'Es tu primera vez: escribe tu <b>fecha de nacimiento</b>. Quedará guardada y te la pediremos para entrar, así nadie más usa tu código.' : 'Para confirmar que eres tú, escribe tu <b>fecha de nacimiento</b>.';
+    paso(3);
+  };
+  $('btnNac').onclick = () => {
+    const d = $('nDia').value, m = $('nMes').value, y = $('nAnio').value;
+    if (!d || !m || !y) return toast('Elige día, mes y año de tu nacimiento');
+    const f = new Date(+y, +m - 1, +d); if (f.getMonth() !== +m - 1) return toast('Esa fecha no existe, revísala');
+    if (IDENT && IDENT.nuevo && !confirm('¿Tu fecha de nacimiento es el ' + (+d) + ' de ' + MESES_N[+m - 1] + ' de ' + y + '?\n\nQuedará guardada para tus próximos ingresos.')) return;
+    $('btnNac').disabled = true; $('btnNac').textContent = 'Verificando…';
+    api('verificarNacimiento', [IDENT.c, y + '-' + m + '-' + d]).then(r => {
+        TOK = r.token; LS.set('lect_tok', TOK); const c = r.c; COD = c; LS.set('lect_cod', c); compartirCodigo(c);
+        ['nDia','nMes','nAnio'].forEach(k => $(k).value = '');
+        enviarCola(false);
+        return api('inicio', [c]).then(d => { $('toast').style.display = 'none'; pintarInicio(d); ver('vInicio', false); PILA = []; paso(1); });
+      })
+      .catch(e => toast('⚠ ' + e.message, 6000))
+      .finally(() => { $('btnNac').disabled = false; $('btnNac').textContent = 'Entrar'; });
   };
   $('cod').addEventListener('keydown', e => { if (e.key === 'Enter') $('btnEntrar').click(); });
-  $('cambiar').onclick = () => { LS.set('lect_cod', ''); LS.set('lect_ini', null); COD = ''; $('cod').value = ''; ver('vEntrar', false); PILA = []; };
+  $('cambiar').onclick = () => { LS.set('lect_cod', ''); LS.set('lect_ini', null); LS.set('lect_tok', ''); TOK = ''; COD = ''; paso(1); $('cod').value = ''; ver('vEntrar', false); PILA = []; };
 
   /* ---------- Inicio ---------- */
   function cargar(){
@@ -643,9 +698,10 @@
     const d = datosJor(), b = $('jEnviar'); b.disabled = true; $('jForzar').disabled = true; b.textContent = 'ENVIANDO…';
     api('marcarJornada', [COD, d]).then(r => { detenerJor(); mostrarJorOk(r, false); cargar(); })
       .catch(e => {
-        if (e.servidor) { toast('⚠ ' + e.message, 6000); return; }
-        // Sin señal: se guarda en el teléfono y se envía después con la hora en que se tomó
+        if (e.servidor && !e.sesion) { toast('⚠ ' + e.message, 6000); return; }
+        // Sin señal (o sesión vencida): se guarda en el teléfono y se envía después con la hora en que se tomó: se guarda en el teléfono y se envía después con la hora en que se tomó
         const q = LS.get('jor_cola', []); q.push(Object.assign(d, { cod: COD, fecha: hoyLocal(), diferida: true })); LS.set('jor_cola', q);
+        if (e.sesion) { detenerJor(); toast('Tu marca quedó guardada. Confirma tu identidad y se enviará sola.', 7000); return; }
         detenerJor(); mostrarJorOk({ tipo: d.tipo, hora: horaDe(d.horaTel), alertas: [], tramo: JT.tramo }, true); pintarJor();
       })
       .finally(() => { b.disabled = false; $('jForzar').disabled = false; b.textContent = JT && JT.tipo === 'FIN' ? '✅ CONFIRMAR FIN' : '✅ CONFIRMAR INICIO'; });
@@ -668,7 +724,7 @@
     ENVIANDO = true; let ok = 0;
     for (const x of q.slice()) {
       try { await api('marcarJornada', [x.cod, x]); ok++; LS.set('jor_cola', LS.get('jor_cola', []).filter(y => y.envioId !== x.envioId)); }
-      catch (e) { if (e.servidor) { LS.set('jor_cola', LS.get('jor_cola', []).filter(y => y.envioId !== x.envioId)); toast('⚠ ' + e.message, 6000); } else { if (avisar) toast('Todavía no hay señal. Se intentará de nuevo.'); break; } }
+      catch (e) { if (e.sesion) break; if (e.servidor) { LS.set('jor_cola', LS.get('jor_cola', []).filter(y => y.envioId !== x.envioId)); toast('⚠ ' + e.message, 6000); } else { if (avisar) toast('Todavía no hay señal. Se intentará de nuevo.'); break; } }
     }
     ENVIANDO = false;
     if (ok) { toast('✓ ' + ok + ' marca' + (ok > 1 ? 's' : '') + ' de jornada enviada' + (ok > 1 ? 's' : '')); cargar(); } else pintarJor();
@@ -701,8 +757,8 @@
   }
 
   /* ---------- Inicio de la app ---------- */
-  if (COD) { if (INI) pintarInicio(INI); ver('vInicio', false); cargar(); }
-  else ver('vEntrar', false);
+  if (COD && TOK) { if (INI) pintarInicio(INI); ver('vInicio', false); cargar(); }
+  else { if (COD) $('cod').value = COD; LS.set('lect_ini', null); INI = null; ver('vEntrar', false); }
   document.addEventListener('visibilitychange', () => { if (!document.hidden && COD && !$('vInicio').classList.contains('oculto')) cargar(); });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
   let pInst = null;
