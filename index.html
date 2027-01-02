@@ -698,6 +698,10 @@
     const d = datosJor(), b = $('jEnviar'); b.disabled = true; $('jForzar').disabled = true; b.textContent = 'ENVIANDO…';
     api('marcarJornada', [COD, d]).then(r => { detenerJor(); mostrarJorOk(r, false); cargar(); })
       .catch(e => {
+        if (e.servidor && /^OCUPADO/.test(e.message)) {   // muchas marcas a la vez: se guarda y se reintenta sola, con la hora de la foto
+          const q = LS.get('jor_cola', []); q.push(Object.assign(d, { cod: COD, fecha: hoyLocal(), diferida: true, ocupado: true })); LS.set('jor_cola', q);
+          detenerJor(); mostrarJorOk({ tipo: d.tipo, hora: horaDe(d.horaTel), alertas: [], tramo: JT.tramo }, 'ocupado'); pintarJor(); reintentarCola(); return;
+        }
         if (e.servidor && !e.sesion) { toast('⚠ ' + e.message, 6000); return; }
         // Sin señal (o sesión vencida): se guarda en el teléfono y se envía después con la hora en que se tomó: se guarda en el teléfono y se envía después con la hora en que se tomó
         const q = LS.get('jor_cola', []); q.push(Object.assign(d, { cod: COD, fecha: hoyLocal(), diferida: true })); LS.set('jor_cola', q);
@@ -711,7 +715,8 @@
     $('jOkBox').innerHTML = '<div class="big">' + (enCola ? '📶' : r.alertas && r.alertas.length ? '⚠️' : ini ? '🚀' : '🏁') + '</div>' +
       '<div class="nota ' + (ini ? 'ok' : 'no') + '" style="font-size:40px">' + esc(r.hora) + '</div>' +
       '<p><b>' + (ini ? 'Inicio' : 'Fin') + (r.tramo > 1 ? ' del itinerario ' + r.tramo : ' de jornada') + ' ' + (enCola ? 'guardado en tu teléfono' : 'registrado') + '</b></p>' +
-      (enCola ? '<p style="color:var(--t2)">No hay señal. La marca quedó guardada con la hora en que tomaste la foto y se enviará sola cuando tengas internet.</p>' :
+      (enCola === 'ocupado' ? '<p style="color:var(--t2)">El sistema está recibiendo muchas marcas al mismo tiempo. Tu marca quedó guardada con la hora en que tomaste la foto y <b>se enviará sola en unos segundos</b>. No tienes que volver a marcar.</p>' :
+       enCola ? '<p style="color:var(--t2)">No hay señal. La marca quedó guardada con la hora en que tomaste la foto y se enviará sola cuando tengas internet.</p>' :
        r.alertas && r.alertas.length ? '<p style="color:#B00000">Tu marca tiene observaciones y fue enviada a tu supervisor:<br><b>' + r.alertas.map(esc).join('<br>') + '</b></p>' :
        '<p style="color:var(--t2)">' + (ini ? '¡Buena jornada! Recuerda marcar el fin con tu última lectura.' : '¡Gracias por tu trabajo! Si tienes otro itinerario hoy, marca su inicio con la primera lectura.') + '</p>') +
       '<div style="height:10px"></div><button class="btn" type="button" id="jOkFin">Listo</button>';
@@ -724,11 +729,13 @@
     ENVIANDO = true; let ok = 0;
     for (const x of q.slice()) {
       try { await api('marcarJornada', [x.cod, x]); ok++; LS.set('jor_cola', LS.get('jor_cola', []).filter(y => y.envioId !== x.envioId)); }
-      catch (e) { if (e.sesion) break; if (e.servidor) { LS.set('jor_cola', LS.get('jor_cola', []).filter(y => y.envioId !== x.envioId)); toast('⚠ ' + e.message, 6000); } else { if (avisar) toast('Todavía no hay señal. Se intentará de nuevo.'); break; } }
+      catch (e) { if (e.sesion) break; if (e.servidor && /^OCUPADO/.test(e.message)) { reintentarCola(); break; } if (e.servidor) { LS.set('jor_cola', LS.get('jor_cola', []).filter(y => y.envioId !== x.envioId)); toast('⚠ ' + e.message, 6000); } else { if (avisar) toast('Todavía no hay señal. Se intentará de nuevo.'); break; } }
     }
     ENVIANDO = false;
     if (ok) { toast('✓ ' + ok + ' marca' + (ok > 1 ? 's' : '') + ' de jornada enviada' + (ok > 1 ? 's' : '')); cargar(); } else pintarJor();
   }
+  let T_REINT = null;
+  function reintentarCola(){ clearTimeout(T_REINT); T_REINT = setTimeout(() => enviarCola(false), 10000 + Math.random() * 20000); }   // entre 10 y 30 s, para no llegar todos juntos
   window.addEventListener('online', () => enviarCola(false));
 
   /* ---------- Cumpleaños ---------- */
